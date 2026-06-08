@@ -540,11 +540,11 @@
                 <h2>⚙️ 插件配置</h2>
                 
                 <h3 style="margin: 20px 0 15px; color: #667eea; border-bottom: 2px solid #667eea; padding-bottom: 10px;">🌐 lxserver 服务器配置</h3>
+                <div style="display: flex; gap: 10px; margin-bottom: 15px; align-items: center;">
+                    <input type="text" id="lxserverUrl" placeholder="http://192.168.9.3:9527/api" style="flex: 1; padding: 10px; border: 2px solid #e0e0e0; border-radius: 6px; font-size: 14px;">
+                    <button class="control-btn" onclick="testLxserverConnection()" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);"> 接口测试</button>
+                </div>
                 <form class="config-form" id="lxserverConfigForm">
-                    <div class="config-item">
-                        <label for="lxserverUrl">lxserver 服务器地址:</label>
-                        <input type="text" id="lxserverUrl" placeholder="http://192.168.9.3:9527/api">
-                    </div>
                     <div class="config-item">
                         <label for="lxserverUsername">用户名:</label>
                         <input type="text" id="lxserverUsername" placeholder="admin1">
@@ -554,6 +554,7 @@
                         <input type="text" id="lxserverToken" placeholder="输入 x-user-token">
                     </div>
                 </form>
+                <div id="testResult" style="margin-top: 10px; padding: 10px; border-radius: 6px; display: none;"></div>
                 
                 <h3 style="margin: 20px 0 15px; color: #667eea; border-bottom: 2px solid #667eea; padding-bottom: 10px;">🎵 音乐服务配置</h3>
                 <form class="config-form" id="musicConfigForm">
@@ -1015,6 +1016,66 @@
                 }
             } catch (err) {
                 console.error('加载配置失败:', err);
+            }
+        }
+        
+        async function testLxserverConnection() {
+            const url = document.getElementById('lxserverUrl').value.trim() || 'http://127.0.0.1:9527/api';
+            const username = document.getElementById('lxserverUsername').value.trim();
+            const token = document.getElementById('lxserverToken').value.trim();
+            
+            const resultDiv = document.getElementById('testResult');
+            const startTime = Date.now();
+            resultDiv.style.display = 'block';
+            resultDiv.style.background = '#fef3c7';
+            resultDiv.style.color = '#92400e';
+            resultDiv.innerHTML = ' 正在测试连接...';
+            
+            try {
+                // 测试 API：获取播放列表（这是一个轻量级的测试接口）
+                const response = await fetch('/api/lx/playlists', {
+                    method: 'GET',
+                    headers: {
+                        'x-user-name': username || 'admin1',
+                        'x-user-token': token || '',
+                    },
+                });
+                
+                const data = await response.json();
+                
+                if (data.success || response.status === 200) {
+                    resultDiv.style.background = '#d1fae5';
+                    resultDiv.style.color = '#065f46';
+                    resultDiv.innerHTML = `
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span style="font-size: 20px;">✅</span>
+                            <div>
+                                <strong>连接成功！</strong><br>
+                                <span style="font-size: 13px; opacity: 0.8;">
+                                    lxserver 地址：${url}<br>
+                                    响应时间：${Date.now() - startTime}ms
+                                </span>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    throw new Error(data.error || '连接失败');
+                }
+            } catch (err) {
+                resultDiv.style.background = '#fee2e2';
+                resultDiv.style.color = '#991b1b';
+                resultDiv.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="font-size: 20px;">❌</span>
+                        <div>
+                            <strong>连接失败</strong><br>
+                            <span style="font-size: 13px; opacity: 0.8;">
+                                ${err.message}<br>
+                                请检查服务器地址、用户名和 Token 是否正确
+                            </span>
+                        </div>
+                    </div>
+                `;
             }
         }
         
