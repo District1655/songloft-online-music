@@ -39,6 +39,11 @@ interface PlaylistInfo {
 }
 
 interface PluginConfig {
+  // lxserver 服务器配置
+  lxserverHost: string;
+  lxserverPort: number;
+  lxserverPath: string;
+  
   // TuneFree API 配置
   tuneFreeApiUrl?: string;
   enableTuneFree: boolean;
@@ -58,6 +63,9 @@ interface PluginConfig {
 }
 
 const DEFAULT_CONFIG: PluginConfig = {
+  lxserverHost: '0.0.0.0',
+  lxserverPort: 8080,
+  lxserverPath: '/api/lx',
   tuneFreeApiUrl: 'https://api.tunefree.fun',
   enableTuneFree: true,
   autoAddSong: false,

@@ -538,7 +538,25 @@
         <div id="config-tab" class="tab-content">
             <div class="card">
                 <h2>⚙️ 插件配置</h2>
-                <form class="config-form" id="configForm">
+                
+                <h3 style="margin: 20px 0 15px; color: #667eea; border-bottom: 2px solid #667eea; padding-bottom: 10px;">🌐 lxserver 服务器配置</h3>
+                <form class="config-form" id="lxserverConfigForm">
+                    <div class="config-item">
+                        <label for="lxserverHost">lxserver 监听地址:</label>
+                        <input type="text" id="lxserverHost" placeholder="0.0.0.0">
+                    </div>
+                    <div class="config-item">
+                        <label for="lxserverPort">lxserver 端口:</label>
+                        <input type="number" id="lxserverPort" min="1" max="65535" value="8080">
+                    </div>
+                    <div class="config-item">
+                        <label for="lxserverPath">lxserver API 路径前缀:</label>
+                        <input type="text" id="lxserverPath" placeholder="/api/lx" value="/api/lx">
+                    </div>
+                </form>
+                
+                <h3 style="margin: 20px 0 15px; color: #667eea; border-bottom: 2px solid #667eea; padding-bottom: 10px;">🎵 音乐服务配置</h3>
+                <form class="config-form" id="musicConfigForm">
                     <div class="config-item">
                         <label for="tuneFreeApiUrl">TuneFree API 地址:</label>
                         <input type="url" id="tuneFreeApiUrl" placeholder="https://api.tunefree.fun">
@@ -550,17 +568,10 @@
                             <span>启用后优先使用 TuneFree API</span>
                         </div>
                     </div>
-                    <div class="config-item">
-                        <label>自动追加歌曲:</label>
-                        <div class="checkbox-group">
-                            <input type="checkbox" id="autoAddSong">
-                            <span>播放结束时自动添加同歌手歌曲</span>
-                        </div>
-                    </div>
-                    <div class="config-item">
-                        <label for="autoAddMaxCount">自动追加数量:</label>
-                        <input type="number" id="autoAddMaxCount" min="1" max="20" value="5">
-                    </div>
+                </form>
+                
+                <h3 style="margin: 20px 0 15px; color: #667eea; border-bottom: 2px solid #667eea; padding-bottom: 10px;">🤖 AI 配置</h3>
+                <form class="config-form" id="aiConfigForm">
                     <div class="config-item">
                         <label>启用 AI 语音分析:</label>
                         <div class="checkbox-group">
@@ -577,7 +588,23 @@
                         <input type="text" id="aiModel" placeholder="qwen-plus" value="qwen-plus">
                     </div>
                 </form>
-                <button type="button" class="save-btn" id="saveConfig" style="margin-top: 20px;">保存配置</button>
+                
+                <h3 style="margin: 20px 0 15px; color: #667eea; border-bottom: 2px solid #667eea; padding-bottom: 10px;">️ 自动追加配置</h3>
+                <form class="config-form" id="autoAddConfigForm">
+                    <div class="config-item">
+                        <label>自动追加歌曲:</label>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="autoAddSong">
+                            <span>播放结束时自动添加同歌手歌曲</span>
+                        </div>
+                    </div>
+                    <div class="config-item">
+                        <label for="autoAddMaxCount">自动追加数量:</label>
+                        <input type="number" id="autoAddMaxCount" min="1" max="20" value="5">
+                    </div>
+                </form>
+                
+                <button type="button" class="save-btn" id="saveConfig" style="margin-top: 20px;">保存全部配置</button>
             </div>
         </div>
     </div>
@@ -971,13 +998,20 @@
                 
                 if (data.success) {
                     const config = data.data;
+                    // lxserver 配置
+                    document.getElementById('lxserverHost').value = config.lxserverHost || '0.0.0.0';
+                    document.getElementById('lxserverPort').value = config.lxserverPort || 8080;
+                    document.getElementById('lxserverPath').value = config.lxserverPath || '/api/lx';
+                    // 音乐服务配置
                     document.getElementById('tuneFreeApiUrl').value = config.tuneFreeApiUrl || '';
                     document.getElementById('enableTuneFree').checked = config.enableTuneFree;
-                    document.getElementById('autoAddSong').checked = config.autoAddSong;
-                    document.getElementById('autoAddMaxCount').value = config.autoAddMaxCount || 5;
+                    // AI 配置
                     document.getElementById('aiEnabled').checked = config.aiEnabled;
                     document.getElementById('aiApiKey').value = config.aiApiKey || '';
                     document.getElementById('aiModel').value = config.aiModel || 'qwen-plus';
+                    // 自动追加配置
+                    document.getElementById('autoAddSong').checked = config.autoAddSong;
+                    document.getElementById('autoAddMaxCount').value = config.autoAddMaxCount || 5;
                 }
             } catch (err) {
                 console.error('加载配置失败:', err);
@@ -986,13 +1020,20 @@
         
         document.getElementById('saveConfig').addEventListener('click', async () => {
             const config = {
+                // lxserver 配置
+                lxserverHost: document.getElementById('lxserverHost').value || '0.0.0.0',
+                lxserverPort: parseInt(document.getElementById('lxserverPort').value) || 8080,
+                lxserverPath: document.getElementById('lxserverPath').value || '/api/lx',
+                // 音乐服务配置
                 tuneFreeApiUrl: document.getElementById('tuneFreeApiUrl').value,
                 enableTuneFree: document.getElementById('enableTuneFree').checked,
-                autoAddSong: document.getElementById('autoAddSong').checked,
-                autoAddMaxCount: parseInt(document.getElementById('autoAddMaxCount').value),
+                // AI 配置
                 aiEnabled: document.getElementById('aiEnabled').checked,
                 aiApiKey: document.getElementById('aiApiKey').value,
                 aiModel: document.getElementById('aiModel').value,
+                // 自动追加配置
+                autoAddSong: document.getElementById('autoAddSong').checked,
+                autoAddMaxCount: parseInt(document.getElementById('autoAddMaxCount').value),
             };
             
             try {
