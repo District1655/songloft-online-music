@@ -1,0 +1,26 @@
+{
+  "name": "songloft-online-music",
+  "version": "1.0.0",
+  "description": "在线音乐插件 - 支持多平台音乐搜索和播放，集成 TuneFree API 和多个音乐源",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "songloft-plugin build",
+    "validate": "songloft-plugin validate",
+    "dev": "songloft-plugin dev"
+  },
+  "keywords": [
+    "songloft",
+    "plugin",
+    "music",
+    "online-music",
+    "tunefree"
+  ],
+  "author": "yuanruiyang",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@songloft/plugin-sdk": "^2.0.0-alpha.1",
+    "@songloft/plugin-builder": "^2.0.0-alpha.1",
+    "@songloft/musicsdk": "^2.0.0-alpha.1",
+    "typescript": "^5.7.0"
+  }
+}
