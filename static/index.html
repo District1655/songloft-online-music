@@ -542,16 +542,16 @@
                 <h3 style="margin: 20px 0 15px; color: #667eea; border-bottom: 2px solid #667eea; padding-bottom: 10px;">🌐 lxserver 服务器配置</h3>
                 <form class="config-form" id="lxserverConfigForm">
                     <div class="config-item">
-                        <label for="lxserverHost">lxserver 监听地址:</label>
-                        <input type="text" id="lxserverHost" placeholder="0.0.0.0">
+                        <label for="lxserverUrl">lxserver 服务器地址:</label>
+                        <input type="text" id="lxserverUrl" placeholder="http://192.168.9.3:9527/api">
                     </div>
                     <div class="config-item">
-                        <label for="lxserverPort">lxserver 端口:</label>
-                        <input type="number" id="lxserverPort" min="1" max="65535" value="8080">
+                        <label for="lxserverUsername">用户名:</label>
+                        <input type="text" id="lxserverUsername" placeholder="admin1">
                     </div>
                     <div class="config-item">
-                        <label for="lxserverPath">lxserver API 路径前缀:</label>
-                        <input type="text" id="lxserverPath" placeholder="/api/lx" value="/api/lx">
+                        <label for="lxserverToken">认证 Token:</label>
+                        <input type="text" id="lxserverToken" placeholder="输入 x-user-token">
                     </div>
                 </form>
                 
@@ -999,9 +999,9 @@
                 if (data.success) {
                     const config = data.data;
                     // lxserver 配置
-                    document.getElementById('lxserverHost').value = config.lxserverHost || '0.0.0.0';
-                    document.getElementById('lxserverPort').value = config.lxserverPort || 8080;
-                    document.getElementById('lxserverPath').value = config.lxserverPath || '/api/lx';
+                    document.getElementById('lxserverUrl').value = config.lxserverUrl || 'http://127.0.0.1:9527/api';
+                    document.getElementById('lxserverUsername').value = config.lxserverUsername || '';
+                    document.getElementById('lxserverToken').value = config.lxserverToken || '';
                     // 音乐服务配置
                     document.getElementById('tuneFreeApiUrl').value = config.tuneFreeApiUrl || '';
                     document.getElementById('enableTuneFree').checked = config.enableTuneFree;
@@ -1021,9 +1021,9 @@
         document.getElementById('saveConfig').addEventListener('click', async () => {
             const config = {
                 // lxserver 配置
-                lxserverHost: document.getElementById('lxserverHost').value || '0.0.0.0',
-                lxserverPort: parseInt(document.getElementById('lxserverPort').value) || 8080,
-                lxserverPath: document.getElementById('lxserverPath').value || '/api/lx',
+                lxserverUrl: document.getElementById('lxserverUrl').value || 'http://127.0.0.1:9527/api',
+                lxserverUsername: document.getElementById('lxserverUsername').value,
+                lxserverToken: document.getElementById('lxserverToken').value,
                 // 音乐服务配置
                 tuneFreeApiUrl: document.getElementById('tuneFreeApiUrl').value,
                 enableTuneFree: document.getElementById('enableTuneFree').checked,
