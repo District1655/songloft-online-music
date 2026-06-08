@@ -20,7 +20,6 @@
   "devDependencies": {
     "@songloft/plugin-sdk": "^2.0.0-alpha.1",
     "@songloft/plugin-builder": "^2.0.0-alpha.1",
-    "@songloft/musicsdk": "^2.0.0-alpha.1",
     "typescript": "^5.7.0"
   }
 }

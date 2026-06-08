@@ -1,0 +1,19 @@
+{
+  "name": "songloft-online-music",
+  "displayName": "Songloft Online Music",
+  "version": "1.0.0",
+  "description": "在线音乐插件 - 支持多平台音乐搜索和播放",
+  "author": "yuanruiyang",
+  "main": "src/main.js",
+  "entryPath": "main",
+  "permissions": [
+    "songs.read",
+    "songs.write",
+    "playlists.read",
+    "playlists.write",
+    "storage"
+  ],
+  "static": {
+    "enabled": true
+  }
+}
