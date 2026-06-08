@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Songloft Online Music - 在线音乐</title>
+    <title>Songloft Online Music v2.0 - 在线音乐</title>
     <style>
         * {
             margin: 0;
@@ -19,7 +19,7 @@
         }
         
         .container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
         }
         
@@ -37,6 +37,66 @@
         .header p {
             font-size: 1.1rem;
             opacity: 0.9;
+        }
+        
+        .header .version {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s, transform 0.2s;
+        }
+        
+        .tab:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .tab.active {
+            background: white;
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card h2 {
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 1.5rem;
         }
         
         .search-box {
@@ -66,7 +126,7 @@
             border-color: #667eea;
         }
         
-        .search-btn {
+        .search-btn, .play-btn, .save-btn, .control-btn {
             padding: 12px 30px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
@@ -74,11 +134,12 @@
             border-radius: 8px;
             font-size: 16px;
             cursor: pointer;
-            transition: transform 0.2s;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
         
-        .search-btn:hover {
+        .search-btn:hover, .play-btn:hover, .save-btn:hover, .control-btn:hover {
             transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
         }
         
         .options {
@@ -105,27 +166,6 @@
             border-radius: 6px;
             font-size: 14px;
             cursor: pointer;
-        }
-        
-        .results {
-            background: white;
-            border-radius: 10px;
-            padding: 20px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-        
-        .results-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 2px solid #f0f0f0;
-        }
-        
-        .results-count {
-            color: #666;
-            font-size: 14px;
         }
         
         .music-list {
@@ -200,21 +240,6 @@
         .source-wy { background: #f07b3f; color: white; }
         .source-mg { background: #9c27b0; color: white; }
         
-        .play-btn {
-            padding: 8px 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 14px;
-            transition: transform 0.2s;
-        }
-        
-        .play-btn:hover {
-            transform: scale(1.05);
-        }
-        
         .loading {
             text-align: center;
             padding: 40px;
@@ -244,42 +269,47 @@
             margin-top: 20px;
         }
         
-        .config-section {
-            background: white;
-            border-radius: 10px;
-            padding: 20px;
+        .success {
+            background: #f0fff0;
+            color: #28a745;
+            padding: 15px;
+            border-radius: 8px;
             margin-top: 20px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-        
-        .config-section h2 {
-            margin-bottom: 15px;
-            color: #333;
         }
         
         .config-form {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 15px;
+            gap: 20px;
         }
         
         .config-item {
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 8px;
         }
         
         .config-item label {
-            font-weight: 500;
+            font-weight: 600;
             color: #555;
+            font-size: 14px;
         }
         
         .config-item input[type="text"],
-        .config-item input[type="url"] {
+        .config-item input[type="url"],
+        .config-item input[type="number"] {
             padding: 10px;
             border: 2px solid #e0e0e0;
             border-radius: 6px;
             font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        .config-item input[type="text"]:focus,
+        .config-item input[type="url"]:focus,
+        .config-item input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
         }
         
         .config-item input[type="checkbox"] {
@@ -294,46 +324,85 @@
             gap: 10px;
         }
         
-        .save-btn {
-            margin-top: 15px;
-            padding: 12px 30px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            cursor: pointer;
-            transition: transform 0.2s;
-        }
-        
-        .save-btn:hover {
-            transform: scale(1.05);
-        }
-        
-        .tabs {
+        .player-controls {
             display: flex;
             gap: 10px;
+            justify-content: center;
             margin-bottom: 20px;
         }
         
-        .tab {
+        .control-btn {
             padding: 10px 20px;
-            background: rgba(255, 255, 255, 0.2);
+            font-size: 14px;
+        }
+        
+        .player-status {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .player-status .now-playing {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .player-status .status-text {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-card .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-card .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .action-btn {
+            padding: 6px 12px;
+            background: #667eea;
             color: white;
             border: none;
-            border-radius: 8px;
+            border-radius: 4px;
             cursor: pointer;
-            font-size: 14px;
+            font-size: 12px;
+            margin-left: 5px;
             transition: background 0.2s;
         }
         
-        .tab:hover {
-            background: rgba(255, 255, 255, 0.3);
+        .action-btn:hover {
+            background: #5568d3;
         }
         
-        .tab.active {
-            background: white;
-            color: #667eea;
+        .action-btn.delete {
+            background: #dc3545;
+        }
+        
+        .action-btn.delete:hover {
+            background: #c82333;
         }
     </style>
 </head>
@@ -342,14 +411,20 @@
         <div class="header">
             <h1>🎵 Songloft Online Music</h1>
             <p>在线音乐搜索和播放 - 支持多个音乐平台</p>
+            <div class="version">v2.0.0</div>
         </div>
         
         <div class="tabs">
             <button class="tab active" data-tab="search">音乐搜索</button>
+            <button class="tab" data-tab="player">播放器</button>
+            <button class="tab" data-tab="playlists">播放列表</button>
+            <button class="tab" data-tab="favorites">收藏</button>
+            <button class="tab" data-tab="history">历史</button>
             <button class="tab" data-tab="config">配置管理</button>
         </div>
         
-        <div id="search-tab" class="tab-content">
+        <!-- 音乐搜索 -->
+        <div id="search-tab" class="tab-content active">
             <div class="search-box">
                 <form class="search-form" id="searchForm">
                     <input type="text" class="search-input" id="keyword" placeholder="搜索歌曲、歌手..." required>
@@ -380,11 +455,9 @@
                 </div>
             </div>
             
-            <div class="results" id="results" style="display: none;">
-                <div class="results-header">
-                    <h3>搜索结果</h3>
-                    <div class="results-count" id="resultsCount"></div>
-                </div>
+            <div class="card" id="results" style="display: none;">
+                <h3>搜索结果</h3>
+                <div class="results-count" id="resultsCount" style="margin: 10px 0; color: #666;"></div>
                 <ul class="music-list" id="musicList"></ul>
             </div>
             
@@ -396,9 +469,75 @@
             <div id="error" class="error" style="display: none;"></div>
         </div>
         
-        <div id="config-tab" class="tab-content" style="display: none;">
-            <div class="config-section">
-                <h2>插件配置</h2>
+        <!-- 播放器 -->
+        <div id="player-tab" class="tab-content">
+            <div class="card">
+                <h2>🎵 播放控制</h2>
+                
+                <div class="player-status" id="playerStatus">
+                    <div class="now-playing" id="nowPlaying">未播放</div>
+                    <div class="status-text" id="statusText">等待播放...</div>
+                </div>
+                
+                <div class="player-controls">
+                    <button class="control-btn" onclick="playerControl('prev')">⏮ 上一首</button>
+                    <button class="control-btn" onclick="playerControl('play')">▶ 播放</button>
+                    <button class="control-btn" onclick="playerControl('pause')">⏸ 暂停</button>
+                    <button class="control-btn" onclick="playerControl('next')">⏭ 下一首</button>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="statHistory">0</div>
+                        <div class="stat-label">播放历史</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="statFavorites">0</div>
+                        <div class="stat-label">收藏歌曲</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="statPlaylists">0</div>
+                        <div class="stat-label">播放列表</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 播放列表 -->
+        <div id="playlists-tab" class="tab-content">
+            <div class="card">
+                <h2>📋 播放列表</h2>
+                <div style="margin-bottom: 15px;">
+                    <input type="text" id="newPlaylistName" placeholder="新建播放列表名称" style="padding: 10px; border: 2px solid #e0e0e0; border-radius: 6px; width: 300px;">
+                    <button class="control-btn" onclick="createPlaylist()" style="margin-left: 10px;">创建播放列表</button>
+                </div>
+                <div id="playlistsList"></div>
+            </div>
+        </div>
+        
+        <!-- 收藏 -->
+        <div id="favorites-tab" class="tab-content">
+            <div class="card">
+                <h2>❤️ 我的收藏</h2>
+                <ul class="music-list" id="favoritesList"></ul>
+            </div>
+        </div>
+        
+        <!-- 历史 -->
+        <div id="history-tab" class="tab-content">
+            <div class="card">
+                <h2>📜 播放历史</h2>
+                <div style="margin-bottom: 15px;">
+                    <button class="control-btn delete" onclick="clearHistory()">清空历史</button>
+                </div>
+                <ul class="music-list" id="historyList"></ul>
+            </div>
+        </div>
+        
+        <!-- 配置管理 -->
+        <div id="config-tab" class="tab-content">
+            <div class="card">
+                <h2>⚙️ 插件配置</h2>
                 <form class="config-form" id="configForm">
                     <div class="config-item">
                         <label for="tuneFreeApiUrl">TuneFree API 地址:</label>
@@ -412,21 +551,33 @@
                         </div>
                     </div>
                     <div class="config-item">
-                        <label>启用本地音乐:</label>
-                        <div class="checkbox-group">
-                            <input type="checkbox" id="enableLocalMusic">
-                            <span>启用本地音乐库</span>
-                        </div>
-                    </div>
-                    <div class="config-item">
                         <label>自动追加歌曲:</label>
                         <div class="checkbox-group">
                             <input type="checkbox" id="autoAddSong">
                             <span>播放结束时自动添加同歌手歌曲</span>
                         </div>
                     </div>
+                    <div class="config-item">
+                        <label for="autoAddMaxCount">自动追加数量:</label>
+                        <input type="number" id="autoAddMaxCount" min="1" max="20" value="5">
+                    </div>
+                    <div class="config-item">
+                        <label>启用 AI 语音分析:</label>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="aiEnabled">
+                            <span>使用 AI 大模型分析语音指令</span>
+                        </div>
+                    </div>
+                    <div class="config-item">
+                        <label for="aiApiKey">AI API Key:</label>
+                        <input type="text" id="aiApiKey" placeholder="输入 AI API 密钥">
+                    </div>
+                    <div class="config-item">
+                        <label for="aiModel">AI 模型:</label>
+                        <input type="text" id="aiModel" placeholder="qwen-plus" value="qwen-plus">
+                    </div>
                 </form>
-                <button type="button" class="save-btn" id="saveConfig">保存配置</button>
+                <button type="button" class="save-btn" id="saveConfig" style="margin-top: 20px;">保存配置</button>
             </div>
         </div>
     </div>
@@ -436,14 +587,22 @@
         document.querySelectorAll('.tab').forEach(tab => {
             tab.addEventListener('click', () => {
                 document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-                document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
                 
                 tab.classList.add('active');
                 const tabName = tab.dataset.tab;
-                document.getElementById(`${tabName}-tab`).style.display = 'block';
+                document.getElementById(`${tabName}-tab`).classList.add('active');
                 
                 if (tabName === 'config') {
                     loadConfig();
+                } else if (tabName === 'player') {
+                    loadPlayerStatus();
+                } else if (tabName === 'favorites') {
+                    loadFavorites();
+                } else if (tabName === 'history') {
+                    loadHistory();
+                } else if (tabName === 'playlists') {
+                    loadPlaylists();
                 }
             });
         });
@@ -474,8 +633,9 @@
                 const response = await fetch(`/api/music/search?keyword=${encodeURIComponent(keyword)}&source=${source}&page=${page}&limit=20`);
                 const data = await response.json();
                 
-                if (data.success) {
-                    displayResults(data.data, data.total, data.page, data.limit);
+                if (data.success || data.results) {
+                    const songs = data.data || data.results;
+                    displayResults(songs, songs.length, page, 20);
                 } else {
                     showError(data.error || '搜索失败');
                 }
@@ -501,15 +661,16 @@
                     const li = document.createElement('li');
                     li.className = 'music-item';
                     li.innerHTML = `
-                        <img class="music-cover" src="${music.img || ''}" alt="${music.name}" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgdmlld0JveD0iMCAwIDUwIDUwIj48cmVjdCB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIGZpbGw9IiNmMGYwZjAiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzk5OSI+8J+OqTwvdGV4dD48L3N2Zz4='">
+                        <img class="music-cover" src="${music.cover_url || music.cover || music.img || ''}" alt="${music.title || music.name}" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgdmlld0JveD0iMCAwIDUwIDUwIj48cmVjdCB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIGZpbGw9IiNmMGYwZjAiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzk5OSI+8J+OqTwvdGV4dD48L3N2Zz4='">
                         <div class="music-info">
-                            <div class="music-title">${escapeHtml(music.name)} <span class="source-tag source-${music.source}">${getSourceName(music.source)}</span></div>
-                            <div class="music-artist">${escapeHtml(music.singer)}</div>
-                            <div class="music-album">${escapeHtml(music.album)}</div>
+                            <div class="music-title">${escapeHtml(music.title || music.name)} <span class="source-tag source-${music.source}">${getSourceName(music.source)}</span></div>
+                            <div class="music-artist">${escapeHtml(music.artist || music.singer)}</div>
+                            <div class="music-album">${escapeHtml(music.album || '')}</div>
                         </div>
                         <div class="music-meta">
                             <div>${formatDuration(music.duration)}</div>
-                            <button class="play-btn" onclick="playMusic('${music.musicId}', '${music.source}')">播放</button>
+                            <button class="play-btn" onclick="playMusic('${music.musicId || music.id}', '${music.source}', '${escapeHtml(music.title || music.name)}', '${escapeHtml(music.artist || music.singer)}', ${music.duration})">播放</button>
+                            <button class="action-btn" onclick="addToFavorite('${music.musicId || music.id}', '${music.source}', '${escapeHtml(music.title || music.name)}', '${escapeHtml(music.artist || music.singer)}', ${music.duration})">收藏</button>
                         </div>
                     `;
                     container.appendChild(li);
@@ -519,19 +680,290 @@
             results.style.display = 'block';
         }
         
-        function playMusic(musicId, source) {
-            // 这里可以调用 Songloft 的播放 API
-            alert(`播放歌曲：${musicId} (${source})`);
-            // 实际使用时，可以通过 postMessage 或其他方式与主程序通信
+        async function playMusic(musicId, source, title, artist, duration) {
+            try {
+                const response = await fetch('/api/lx/player/push', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        musicId,
+                        source,
+                        title,
+                        artist,
+                        duration
+                    }),
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    showSuccess('开始播放：' + title);
+                    loadPlayerStatus();
+                } else {
+                    showError('播放失败：' + (data.error || '未知错误'));
+                }
+            } catch (err) {
+                showError('播放失败：' + err.message);
+            }
         }
         
-        function showError(message) {
-            const error = document.getElementById('error');
-            error.textContent = message;
-            error.style.display = 'block';
+        async function playerControl(action) {
+            try {
+                const response = await fetch('/api/lx/player/control', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action }),
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    showSuccess('操作成功：' + action);
+                    loadPlayerStatus();
+                } else {
+                    showError('操作失败：' + (data.error || '未知错误'));
+                }
+            } catch (err) {
+                showError('操作失败：' + err.message);
+            }
         }
         
-        // 加载配置
+        async function loadPlayerStatus() {
+            try {
+                const response = await fetch('/api/lx/player/status');
+                const data = await response.json();
+                
+                if (data.success) {
+                    const status = data.data;
+                    document.getElementById('nowPlaying').textContent = status.currentPlaying ? 
+                        `${status.currentPlaying.title} - ${status.currentPlaying.artist}` : '未播放';
+                    document.getElementById('statusText').textContent = status.isPlaying ? '▶ 播放中' : '⏸ 已暂停';
+                    
+                    document.getElementById('statHistory').textContent = (status.history || []).length;
+                    document.getElementById('statFavorites').textContent = status.favorites || 0;
+                    document.getElementById('statPlaylists').textContent = status.playlists || 0;
+                }
+            } catch (err) {
+                console.error('加载播放状态失败:', err);
+            }
+        }
+        
+        async function loadFavorites() {
+            try {
+                const response = await fetch('/api/lx/favorites');
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayFavorites(data.data);
+                }
+            } catch (err) {
+                console.error('加载收藏失败:', err);
+            }
+        }
+        
+        function displayFavorites(favorites) {
+            const container = document.getElementById('favoritesList');
+            
+            if (!favorites || favorites.length === 0) {
+                container.innerHTML = '<li style="text-align: center; padding: 40px; color: #999;">暂无收藏</li>';
+                return;
+            }
+            
+            container.innerHTML = '';
+            favorites.forEach(music => {
+                const li = document.createElement('li');
+                li.className = 'music-item';
+                li.innerHTML = `
+                    <div class="music-info">
+                        <div class="music-title">${escapeHtml(music.title)} <span class="source-tag source-${music.source}">${getSourceName(music.source)}</span></div>
+                        <div class="music-artist">${escapeHtml(music.artist)}</div>
+                    </div>
+                    <div class="music-meta">
+                        <button class="play-btn" onclick="playMusic('${music.musicId}', '${music.source}', '${escapeHtml(music.title)}', '${escapeHtml(music.artist)}', ${music.duration})">播放</button>
+                        <button class="action-btn delete" onclick="removeFromFavorite('${music.musicId}')">取消收藏</button>
+                    </div>
+                `;
+                container.appendChild(li);
+            });
+        }
+        
+        async function addToFavorite(musicId, source, title, artist, duration) {
+            try {
+                const response = await fetch('/api/lx/favorite/add', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ musicId, source, title, artist, duration }),
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    showSuccess('收藏成功');
+                } else {
+                    showError('收藏失败：' + (data.error || '未知错误'));
+                }
+            } catch (err) {
+                showError('收藏失败：' + err.message);
+            }
+        }
+        
+        async function removeFromFavorite(musicId) {
+            try {
+                const response = await fetch('/api/lx/favorite/remove', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ musicId }),
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    showSuccess('取消收藏成功');
+                    loadFavorites();
+                } else {
+                    showError('取消收藏失败：' + (data.error || '未知错误'));
+                }
+            } catch (err) {
+                showError('取消收藏失败：' + err.message);
+            }
+        }
+        
+        async function loadHistory() {
+            try {
+                const response = await fetch('/api/lx/history?limit=50');
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayHistory(data.data);
+                }
+            } catch (err) {
+                console.error('加载历史失败:', err);
+            }
+        }
+        
+        function displayHistory(history) {
+            const container = document.getElementById('historyList');
+            
+            if (!history || history.length === 0) {
+                container.innerHTML = '<li style="text-align: center; padding: 40px; color: #999;">暂无播放历史</li>';
+                return;
+            }
+            
+            container.innerHTML = '';
+            history.slice().reverse().forEach(music => {
+                const li = document.createElement('li');
+                li.className = 'music-item';
+                li.innerHTML = `
+                    <div class="music-info">
+                        <div class="music-title">${escapeHtml(music.title)} <span class="source-tag source-${music.source}">${getSourceName(music.source)}</span></div>
+                        <div class="music-artist">${escapeHtml(music.artist)}</div>
+                    </div>
+                    <div class="music-meta">
+                        <button class="play-btn" onclick="playMusic('${music.musicId}', '${music.source}', '${escapeHtml(music.title)}', '${escapeHtml(music.artist)}', ${music.duration})">播放</button>
+                    </div>
+                `;
+                container.appendChild(li);
+            });
+        }
+        
+        async function clearHistory() {
+            if (!confirm('确定要清空播放历史吗？')) return;
+            
+            try {
+                const response = await fetch('/api/lx/history', { method: 'DELETE' });
+                const data = await response.json();
+                
+                if (data.success) {
+                    showSuccess('清空历史成功');
+                    loadHistory();
+                } else {
+                    showError('清空历史失败：' + (data.error || '未知错误'));
+                }
+            } catch (err) {
+                showError('清空历史失败：' + err.message);
+            }
+        }
+        
+        async function loadPlaylists() {
+            try {
+                const response = await fetch('/api/lx/playlists');
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayPlaylists(data.data);
+                }
+            } catch (err) {
+                console.error('加载播放列表失败:', err);
+            }
+        }
+        
+        function displayPlaylists(playlists) {
+            const container = document.getElementById('playlistsList');
+            
+            if (!playlists || playlists.length === 0) {
+                container.innerHTML = '<p style="text-align: center; padding: 40px; color: #999;">暂无播放列表</p>';
+                return;
+            }
+            
+            container.innerHTML = '';
+            playlists.forEach(pl => {
+                const div = document.createElement('div');
+                div.className = 'music-item';
+                div.innerHTML = `
+                    <div class="music-info">
+                        <div class="music-title">${escapeHtml(pl.name)}</div>
+                        <div class="music-artist">${pl.songCount} 首歌曲 · 创建于 ${new Date(pl.createdAt).toLocaleDateString()}</div>
+                    </div>
+                    <div class="music-meta">
+                        <button class="action-btn" onclick="viewPlaylist(${pl.id})">查看</button>
+                        <button class="action-btn delete" onclick="deletePlaylist(${pl.id})">删除</button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+        
+        async function createPlaylist() {
+            const name = document.getElementById('newPlaylistName').value.trim();
+            if (!name) {
+                showError('请输入播放列表名称');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/lx/playlist/create', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name }),
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    showSuccess('创建成功');
+                    document.getElementById('newPlaylistName').value = '';
+                    loadPlaylists();
+                } else {
+                    showError('创建失败：' + (data.error || '未知错误'));
+                }
+            } catch (err) {
+                showError('创建失败：' + err.message);
+            }
+        }
+        
+        async function deletePlaylist(id) {
+            if (!confirm('确定要删除这个播放列表吗？')) return;
+            
+            try {
+                const response = await fetch(`/api/lx/playlist/${id}`, { method: 'DELETE' });
+                const data = await response.json();
+                
+                if (data.success) {
+                    showSuccess('删除成功');
+                    loadPlaylists();
+                } else {
+                    showError('删除失败：' + (data.error || '未知错误'));
+                }
+            } catch (err) {
+                showError('删除失败：' + err.message);
+            }
+        }
+        
         async function loadConfig() {
             try {
                 const response = await fetch('/api/config');
@@ -541,21 +973,26 @@
                     const config = data.data;
                     document.getElementById('tuneFreeApiUrl').value = config.tuneFreeApiUrl || '';
                     document.getElementById('enableTuneFree').checked = config.enableTuneFree;
-                    document.getElementById('enableLocalMusic').checked = config.enableLocalMusic;
                     document.getElementById('autoAddSong').checked = config.autoAddSong;
+                    document.getElementById('autoAddMaxCount').value = config.autoAddMaxCount || 5;
+                    document.getElementById('aiEnabled').checked = config.aiEnabled;
+                    document.getElementById('aiApiKey').value = config.aiApiKey || '';
+                    document.getElementById('aiModel').value = config.aiModel || 'qwen-plus';
                 }
             } catch (err) {
                 console.error('加载配置失败:', err);
             }
         }
         
-        // 保存配置
         document.getElementById('saveConfig').addEventListener('click', async () => {
             const config = {
                 tuneFreeApiUrl: document.getElementById('tuneFreeApiUrl').value,
                 enableTuneFree: document.getElementById('enableTuneFree').checked,
-                enableLocalMusic: document.getElementById('enableLocalMusic').checked,
                 autoAddSong: document.getElementById('autoAddSong').checked,
+                autoAddMaxCount: parseInt(document.getElementById('autoAddMaxCount').value),
+                aiEnabled: document.getElementById('aiEnabled').checked,
+                aiApiKey: document.getElementById('aiApiKey').value,
+                aiModel: document.getElementById('aiModel').value,
             };
             
             try {
@@ -567,12 +1004,12 @@
                 
                 const data = await response.json();
                 if (data.success) {
-                    alert('配置保存成功!');
+                    showSuccess('配置保存成功!');
                 } else {
-                    alert('保存失败：' + data.error);
+                    showError('保存失败：' + data.error);
                 }
             } catch (err) {
-                alert('保存失败：' + err.message);
+                showError('保存失败：' + err.message);
             }
         });
         
@@ -599,6 +1036,29 @@
             const mins = Math.floor(seconds / 60);
             const secs = Math.floor(seconds % 60);
             return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        function showError(message) {
+            const error = document.getElementById('error');
+            error.textContent = message;
+            error.style.display = 'block';
+            setTimeout(() => {
+                error.style.display = 'none';
+            }, 5000);
+        }
+        
+        function showSuccess(message) {
+            const success = document.createElement('div');
+            success.className = 'success';
+            success.textContent = message;
+            success.style.position = 'fixed';
+            success.style.top = '20px';
+            success.style.right = '20px';
+            success.style.zIndex = '1000';
+            document.body.appendChild(success);
+            setTimeout(() => {
+                success.remove();
+            }, 3000);
         }
         
         // 页面加载时加载配置
