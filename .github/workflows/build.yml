@@ -24,4 +24,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: songloft插件压缩包
-          path: dist/index.jsplugin.zip
+          path: dist/main.jsplugin.zip
